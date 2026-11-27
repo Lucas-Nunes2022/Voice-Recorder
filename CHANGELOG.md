@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- Added missing screen reader labels to the record/pause and save buttons ([#467])
 
 ## [1.7.5] - 2026-11-18
 ### Changed
@@ -187,6 +189,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#256]: https://github.com/FossifyOrg/Voice-Recorder/issues/256
 [#273]: https://github.com/FossifyOrg/Voice-Recorder/issues/273
 [#397]: https://github.com/FossifyOrg/Voice-Recorder/issues/397
+[#467]: https://github.com/FossifyOrg/Voice-Recorder/issues/467
 
 [Unreleased]: https://github.com/FossifyOrg/Voice-Recorder/compare/1.7.5...HEAD
 [1.7.5]: https://github.com/FossifyOrg/Voice-Recorder/compare/1.7.4...1.7.5

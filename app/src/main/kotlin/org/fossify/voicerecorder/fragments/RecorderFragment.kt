@@ -114,10 +114,8 @@ class RecorderFragment(
     private fun setupColors() {
         val properTextColor = context.getProperTextColor()
         val properPrimaryColor = context.getProperPrimaryColor()
-        binding.toggleRecordingButton.apply {
-            setImageDrawable(getToggleButtonIcon())
-            background.applyColorFilter(properPrimaryColor)
-        }
+        updateToggleButton()
+        binding.toggleRecordingButton.background.applyColorFilter(properPrimaryColor)
 
         binding.cancelRecordingButton.applyColorFilter(properTextColor)
         binding.saveRecordingButton.applyColorFilter(properTextColor)
@@ -127,6 +125,19 @@ class RecorderFragment(
 
     private fun updateRecordingDuration(duration: Int) {
         binding.recordingDuration.text = duration.getFormattedDuration()
+    }
+
+    private fun updateToggleButton() {
+        binding.toggleRecordingButton.apply {
+            setImageDrawable(getToggleButtonIcon())
+            contentDescription = context.getString(
+                when (status) {
+                    RECORDING_RUNNING -> R.string.pause_recording
+                    RECORDING_PAUSED -> R.string.resume_recording
+                    else -> R.string.start_recording
+                }
+            )
+        }
     }
 
     private fun getToggleButtonIcon(): Drawable {
@@ -158,7 +169,7 @@ class RecorderFragment(
         }
 
         status = if (status == RECORDING_RUNNING) RECORDING_PAUSED else RECORDING_RUNNING
-        binding.toggleRecordingButton.setImageDrawable(getToggleButtonIcon())
+        updateToggleButton()
     }
 
     private fun startRecording() {
@@ -209,7 +220,7 @@ class RecorderFragment(
 
     @SuppressLint("DiscouragedApi")
     private fun refreshView() {
-        binding.toggleRecordingButton.setImageDrawable(getToggleButtonIcon())
+        updateToggleButton()
         binding.saveRecordingButton.beVisibleIf(status != RECORDING_STOPPED)
         binding.cancelRecordingButton.beVisibleIf(status != RECORDING_STOPPED)
         pauseBlinkTimer.cancel()
